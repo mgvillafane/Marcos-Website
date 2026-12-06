@@ -252,7 +252,8 @@ export default function ProjectDetail() {
 
   const sections = [
     { id: 'overview', label: 'Overview' },
-    ...(project.simulations ? [{ id: 'simulations', label: 'Simulations' }] : []),
+    ...(project.simulations ? [{ id: 'simulations', label: project.simulationsTitle || 'Simulations' }] : []),
+    ...(project.contribution ? [{ id: 'contribution', label: 'My Role' }] : []),
     ...(project.prototypeImage ? [{ id: 'prototype', label: 'Helmet Prototype' }] : []),
     { id: 'features', label: project.featuresNavLabel || 'Features' },
     ...(project.datasets ? [{ id: 'datasets', label: 'Datasets' }] : []),
@@ -317,8 +318,13 @@ export default function ProjectDetail() {
             </p>
           )}
           <div className="hero-actions">
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn primary">
+                Try the live demo
+              </a>
+            )}
             {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn primary">
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className={`btn${project.demo ? '' : ' primary'}`}>
                 View on GitHub
               </a>
             )}
@@ -371,13 +377,23 @@ export default function ProjectDetail() {
           <section id="overview" className="detail-section">
             <h2>Overview</h2>
             <p>{project.overview}</p>
+            {project.highlights && (
+              <dl className="project-highlights">
+                {project.highlights.map(highlight => (
+                  <div key={highlight.label}>
+                    <dt>{highlight.label}</dt>
+                    <dd>{highlight.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </section>
 
           {project.simulations && (
             <section id="simulations" className="detail-section">
-              <h2>Simulations</h2>
+              <h2>{project.simulationsTitle || 'Simulations'}</h2>
               {project.simulations.map(simulation => (
-                <figure key={simulation.title} className="simulation">
+                <figure key={simulation.title} className={`simulation${simulation.narrow ? ' simulation-narrow' : ''}`}>
                   {simulation.video ? (
                     <video src={simulation.video} aria-label={simulation.alt} controls muted loop playsInline preload="metadata" />
                   ) : (
@@ -386,6 +402,15 @@ export default function ProjectDetail() {
                   <figcaption><strong>{simulation.title}</strong> {simulation.caption}</figcaption>
                 </figure>
               ))}
+            </section>
+          )}
+
+          {project.contribution && (
+            <section id="contribution" className="detail-section">
+              <h2>My Role</h2>
+              <ul>
+                {project.contribution.map(item => <li key={item}>{item}</li>)}
+              </ul>
             </section>
           )}
 
@@ -414,9 +439,9 @@ export default function ProjectDetail() {
               <h2>Research Datasets</h2>
               <div className="dataset-table-wrapper" role="region" aria-label="Research datasets" tabIndex={0}>
                 <table className="dataset-table">
-                  <caption>Datasets in the research plan; the current repository implements the TACO detection pipeline.</caption>
+                  <caption>{project.datasetCaption}</caption>
                   <thead>
-                    <tr><th scope="col">Dataset</th><th scope="col">Task</th><th scope="col">Research use</th></tr>
+                    <tr><th scope="col">Dataset</th><th scope="col">Task</th><th scope="col">How we used it</th></tr>
                   </thead>
                   <tbody>
                     {project.datasets.map(dataset => (
