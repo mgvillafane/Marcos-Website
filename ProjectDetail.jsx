@@ -12,10 +12,12 @@ import AstarFinished from './src/public/models/Astar_finished.jpeg'
 import multistageDownloadUrl from './src/public/models/tp-c2.stl?url'
 import nudgeurway from './src/data/nudgeurway.js'
 import wasteClassification from './src/data/wasteClassification.js'
+import ur7eBenchmark from './src/data/ur7eBenchmark.js'
 
 const ModelViewer = React.lazy(() => import('./ModelViewer.jsx'))
 
 const projectsData = {
+  [ur7eBenchmark.slug]: ur7eBenchmark,
   [wasteClassification.slug]: wasteClassification,
   nudgeurway,
   waymind: nudgeurway,
@@ -250,6 +252,7 @@ export default function ProjectDetail() {
 
   const sections = [
     { id: 'overview', label: 'Overview' },
+    ...(project.simulations ? [{ id: 'simulations', label: 'Simulations' }] : []),
     ...(project.prototypeImage ? [{ id: 'prototype', label: 'Helmet Prototype' }] : []),
     { id: 'features', label: project.featuresNavLabel || 'Features' },
     ...(project.datasets ? [{ id: 'datasets', label: 'Datasets' }] : []),
@@ -291,7 +294,7 @@ export default function ProjectDetail() {
       <div className="project-back"><Link className="btn" to="/#projects">&#8592; All projects</Link></div>
       {/* Hero Section with Image */}
       <div className="project-hero">
-        <img src={project.image} alt={project.imageAlt || project.title} className="hero-image" />
+        <img src={project.heroImage || project.image} alt={project.heroImageAlt || project.imageAlt || project.title} className="hero-image" />
         <div className="hero-overlay">
           {project.status && <span className="project-status">{project.status}</span>}
           <h1>{project.title}</h1>
@@ -370,6 +373,22 @@ export default function ProjectDetail() {
             <p>{project.overview}</p>
           </section>
 
+          {project.simulations && (
+            <section id="simulations" className="detail-section">
+              <h2>Simulations</h2>
+              {project.simulations.map(simulation => (
+                <figure key={simulation.title} className="simulation">
+                  {simulation.video ? (
+                    <video src={simulation.video} aria-label={simulation.alt} controls muted loop playsInline preload="metadata" />
+                  ) : (
+                    <img src={simulation.image} alt={simulation.alt} loading="lazy" decoding="async" />
+                  )}
+                  <figcaption><strong>{simulation.title}</strong> {simulation.caption}</figcaption>
+                </figure>
+              ))}
+            </section>
+          )}
+
           {project.prototypeImage && (
             <section id="prototype" className="detail-section">
               <h2>Helmet Prototype</h2>
@@ -425,6 +444,24 @@ export default function ProjectDetail() {
           <section id="outcomes" className="detail-section">
             <h2>{project.outcomesTitle || 'Results & Outcomes'}</h2>
             {project.outcomesIntro && <p>{project.outcomesIntro}</p>}
+            {project.resultsTable && (
+              <div className="dataset-table-wrapper" role="region" aria-label="Benchmark results" tabIndex={0}>
+                <table className="dataset-table">
+                  <caption>{project.resultsTable.caption}</caption>
+                  <thead>
+                    <tr>{project.resultsTable.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {project.resultsTable.rows.map(([name, ...values]) => (
+                      <tr key={name}>
+                        <th scope="row">{name}</th>
+                        {values.map((value, idx) => <td key={idx}>{value}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             <ul>
               {project.outcomes && project.outcomes.map((outcome, idx) => (
                 <li key={idx}>{outcome}</li>

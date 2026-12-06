@@ -20,6 +20,7 @@ import PaperSearch from './src/public/models/PaperSearch.png'
 import AstarFinished from './src/public/models/Astar_finished.jpeg'
 import nudgeurway from './src/data/nudgeurway.js'
 import wasteClassification from './src/data/wasteClassification.js'
+import ur7eBenchmark from './src/data/ur7eBenchmark.js'
 
 const ProjectDetail = React.lazy(() => import('./ProjectDetail.jsx'))
 
@@ -38,6 +39,7 @@ function HomePage(){
   }, [])
 
   const projectsList = [
+    ur7eBenchmark,
     wasteClassification,
     nudgeurway,
     {
