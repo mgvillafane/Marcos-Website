@@ -24,7 +24,7 @@ const projectsData = {
   'smartlock-intelligent-lock': {
     title: 'Smartlock - An IoT Wi-Fi Doorlock',
     desc: 'C++ IoT smart lock with RFID, keypad, Wi-Fi connectivity, and a dashboard for real-time access monitoring.',
-    tech: 'React, Node.js, MongoDB',
+    tech: 'C++, Github, MQTT',
     image: SmartlockImg,
     github: 'https://github.com/mgvillafane/SE_TP_Smartlock',
     youtube: 'https://www.youtube.com/watch?v=X5LYxJknXuw',
@@ -43,7 +43,6 @@ const projectsData = {
       'Demonstrated at electronics showcase with 50+ visitors',
       'Published on GitHub with complete documentation',
       'Video demonstration viewed by engineering community',
-      'Patent-pending design for smart lock mechanism',
       'Successfully integrated IoT connectivity'
     ],
     

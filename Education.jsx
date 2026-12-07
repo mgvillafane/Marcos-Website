@@ -12,26 +12,27 @@ export default function Education(){
       logo: 'https://upload.wikimedia.org/wikipedia/commons/0/03/Cal_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
       details: [
         'Specialization in Robotics and Embedded Software',
-        'Relevant courses: Robotics, Machine Learning, Robotic Manipulation & Interaction, Deep Reinforcement Learning',
+        'Relevant courses: Machine Learning, Robotic Manipulation & Interaction, Deep Reinforcement Learning',
         'Leadership: Robotics Affinity Group Leader, organizing site visits and workshops for a 70+ member community'
       ]
     },
     {
       school: 'University of Buenos Aires (UBA)',
-      degree: 'Bachelor degree in Electronics Engineering (6-year engineering degree)',
+      degree: "Bachelor's degree in Electronics Engineering (6-year engineering degree)",
       dates: 'Mar 2019 – Apr 2025',
       location: 'Buenos Aires, Argentina',
       logo: 'https://media.licdn.com/dms/image/v2/C4E0BAQF-QztqGXBokQ/company-logo_200_200/company-logo_200_200/0/1631310205614?e=2147483647&v=beta&t=uxXG_R09K4IQ3F3YVAhjFmHV9PZeD1J_Urr-D2onJc4',
       details: [
         'GPA: 8.66 / 10 (US equivalent: 3.7 / 4.0)',
-        'Award: University of Buenos Aires Outstanding Student',
+        'Award: University of Buenos Aires Outstanding Student, top 3% (2020–2024 records)',
+        'Relevant courses: Neural Networks, Algorithms and Programming, Embedded Systems, Microprocessors Lab',
         'Thesis: Development of a Robust Reinforcement Learning-Based Motion Planner for Autonomous Robots in Novel Scenarios',
         'Final grade: 10/10'
       ]
     },
     {
       school: 'Karlsruhe Institute of Technology (KIT)',
-      degree: 'Scholarship (DAAD)',
+      degree: 'Exchange Year, Full Scholarship (DAAD)',
       dates: 'Oct 2023 – Oct 2024',
       location: 'Karlsruhe, Germany',
       logo: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Logo_KIT.svg',
@@ -47,8 +48,7 @@ export default function Education(){
       location: 'Berlin, Germany',
       logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGGnwhO3hEjGSJ-X9-UxEe1sklwiH4IJFtow&s',
       details: [
-      
-        
+        'Relevant courses: Foundations of Data Science, Smart Communication Systems'
       ]
     }
   ]

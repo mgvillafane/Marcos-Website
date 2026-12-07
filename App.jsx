@@ -195,7 +195,7 @@ function HomePage(){
             <div className="award-item">
               <h3>Outstanding Student Award</h3>
               <p className="award-org">University of Buenos Aires (UBA)</p>
-              <p className="award-desc">Recognition for international awards during the Electronics Engineering program at University of Buenos Aires.</p>
+              <p className="award-desc">Awarded for ranking in the top 3% of students at the University of Buenos Aires (2020–2024 records).</p>
             </div>
             <div className="award-item">              
               <h3>DAAD Scholarship</h3>
