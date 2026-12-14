@@ -14,7 +14,7 @@ const projectSlugs = {
   'IoT Roadside Reboot System': 'IoT-Traffic-Sensor-Reboot',
 }
 
-export default function ProjectCard({slug, title, status, desc, tech, image, imageAlt, imageFit, categories}){
+export default function ProjectCard({slug, title, status, desc, tech, image, imageAlt, imageFit, categories, website, paper}){
   const projectSlug = slug || projectSlugs[title] || title.toLowerCase().replace(/\s+/g, '-')
   
   return (
@@ -34,7 +34,11 @@ export default function ProjectCard({slug, title, status, desc, tech, image, ima
             ))}
           </div>
         )}
-        <Link to={`/project/${projectSlug}`} className="btn">View project</Link>
+        <div className="project-actions">
+          <Link to={`/project/${projectSlug}`} className="btn">View project</Link>
+          {website && <a href={website} target="_blank" rel="noopener noreferrer" className="btn">Website</a>}
+          {paper && <a href={paper} target="_blank" rel="noopener noreferrer" className="btn">Paper (PDF)</a>}
+        </div>
       </div>
     </article>
   )

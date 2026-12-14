@@ -14,6 +14,7 @@ const wasteClassification = {
   categories: ['Deep Learning'],
   demo: 'https://mgvillafane.github.io/TrashClassifierYoloCNN/',
   github: 'https://github.com/mgvillafane/TrashClassifierYoloCNN',
+  paper: '/papers/waste-detection-classification.pdf',
   team: [
     {
       name: 'Marcos Gomez Villafañe',

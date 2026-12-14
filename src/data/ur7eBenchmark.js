@@ -14,8 +14,8 @@ const ur7eBenchmark = {
   heroImage: ArmImg,
   heroImageAlt: 'Simulated robot arm tracing a figure eight in MuJoCo',
   categories: ['Deep Learning', 'Automation'],
-  // Add the public repository URL here to show the "View on GitHub" button.
-  github: '',
+  website: 'https://mgvillafane.github.io/Benchmarking-RL-and-Model-Based-Control-for-UR7e/',
+  github: 'https://github.com/mgvillafane/Benchmarking-RL-and-Model-Based-Control-for-UR7e',
   overview: 'Can a learned controller match well-tuned model-based control on a robot arm? This UC Berkeley EECS 106A/206A team project compares PPO, SAC, and residual PPO with PID, MPC, and nonlinear MPC for trajectory tracking on a UR7e. Every controller runs through the same MuJoCo simulation, reference trajectories, command interface, and metrics, and is tested on robot dynamics it was not tuned or trained on.',
   simulations: [
     {

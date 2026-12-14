@@ -323,8 +323,18 @@ export default function ProjectDetail() {
                 Try the live demo
               </a>
             )}
+            {project.website && (
+              <a href={project.website} target="_blank" rel="noopener noreferrer" className={`btn${project.demo ? '' : ' primary'}`}>
+                Visit the project website
+              </a>
+            )}
+            {project.paper && (
+              <a href={project.paper} target="_blank" rel="noopener noreferrer" className="btn">
+                Read the paper (PDF)
+              </a>
+            )}
             {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className={`btn${project.demo ? '' : ' primary'}`}>
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className={`btn${project.demo || project.website ? '' : ' primary'}`}>
                 View on GitHub
               </a>
             )}

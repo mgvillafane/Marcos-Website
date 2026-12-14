@@ -167,6 +167,8 @@ function HomePage(){
                 imageAlt={project.imageAlt}
                 imageFit={project.imageFit}
                 categories={project.categories}
+                website={project.website}
+                paper={project.paper}
               />
             ))}
           </div>
