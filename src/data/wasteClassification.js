@@ -6,7 +6,6 @@ import AppImg from '../public/models/waste/sort-app.jpg'
 const wasteClassification = {
   slug: 'waste-detection-classification',
   title: 'Waste Detection & Classification',
-  status: 'In progress',
   desc: 'A two-stage vision system that finds waste with YOLO and identifies its material with ResNet. Try it on your phone: the models run entirely in the browser.',
   tech: 'Python, PyTorch, Ultralytics YOLO, ResNet-18, ONNX Runtime Web, Databricks',
   image: DetectionsImg,

@@ -25,7 +25,11 @@ export default function ProjectCard({slug, title, status, desc, tech, image, ima
       <div className="project-content">
         {status && <span className="project-status">{status}</span>}
         <h3>{title}</h3>
-        <p className="desc">{desc}</p>
+        <p className="desc">
+          {desc}
+          {website && <> <a href={website} target="_blank" rel="noopener noreferrer" className="desc-link">Visit the project website</a>.</>}
+          {paper && <> <a href={paper} target="_blank" rel="noopener noreferrer" className="desc-link">Read the paper (PDF)</a>.</>}
+        </p>
         <p className="tech"><strong>Technologies:</strong> {tech}</p>
         {categories && categories.length > 0 && (
           <div className="project-categories">
@@ -34,11 +38,7 @@ export default function ProjectCard({slug, title, status, desc, tech, image, ima
             ))}
           </div>
         )}
-        <div className="project-actions">
-          <Link to={`/project/${projectSlug}`} className="btn">View project</Link>
-          {website && <a href={website} target="_blank" rel="noopener noreferrer" className="btn">Website</a>}
-          {paper && <a href={paper} target="_blank" rel="noopener noreferrer" className="btn">Paper (PDF)</a>}
-        </div>
+        <Link to={`/project/${projectSlug}`} className="btn">View project</Link>
       </div>
     </article>
   )
