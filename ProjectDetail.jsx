@@ -13,10 +13,12 @@ import multistageDownloadUrl from './src/public/models/tp-c2.stl?url'
 import nudgeurway from './src/data/nudgeurway.js'
 import wasteClassification from './src/data/wasteClassification.js'
 import ur7eBenchmark from './src/data/ur7eBenchmark.js'
+import marlav from './src/data/marlav.js'
 
 const ModelViewer = React.lazy(() => import('./ModelViewer.jsx'))
 
 const projectsData = {
+  [marlav.slug]: marlav,
   [ur7eBenchmark.slug]: ur7eBenchmark,
   [wasteClassification.slug]: wasteClassification,
   nudgeurway,
