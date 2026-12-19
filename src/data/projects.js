@@ -5,6 +5,7 @@ import nudgeurway from './nudgeurway.js'
 import MarlavStill from '../public/models/cards/marlav-still.webp'
 import Ur7eStill from '../public/models/cards/ur7e-still.webp'
 import WasteImg from '../public/models/cards/waste.webp'
+import WasteStill from '../public/models/cards/waste-still.webp'
 import PlannerImg from '../public/models/cards/planner.webp'
 import PlannerStill from '../public/models/cards/planner-still.webp'
 import SmartlockImg from '../public/models/cards/smartlock.webp'
@@ -23,7 +24,7 @@ export const categories = ['All', 'Deep Learning', 'Signal Processing', 'Automat
 const projects = [
   { ...marlav, still: MarlavStill },
   { ...ur7eBenchmark, still: Ur7eStill },
-  { ...wasteClassification, image: WasteImg },
+  { ...wasteClassification, image: WasteImg, still: WasteStill, imageAlt: 'The live demo on a phone, pointed at litter on a street: a wrapper is labeled plastic at 82%' },
   { ...nudgeurway, slug: 'nudgeurway' },
   {
     slug: 'robust-motion-planner',

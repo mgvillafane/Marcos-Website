@@ -10,3 +10,14 @@ export function transition(update){
   }
   return document.startViewTransition(() => flushSync(update)).finished.catch(() => {})
 }
+
+// Adds the class "in" the first time the element scrolls into view. Returns a cleanup function.
+export function onFirstView(element, threshold){
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    element.classList.add('in')
+    observer.disconnect()
+  }, { threshold })
+  observer.observe(element)
+  return () => observer.disconnect()
+}

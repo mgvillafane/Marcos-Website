@@ -1,14 +1,15 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import Title from './Title.jsx'
+import Appear from './Appear.jsx'
 
-export default function ProjectCard({ project }){
+export default function ProjectCard({ project, skipAppear }){
   const { slug, title, status, desc, tech, image, still, imageAlt, imagePosition, demo, website, paper, github } = project
   const links = [['Live demo', demo], ['Website', website], ['Paper', paper], ['GitHub', github]].filter(([, url]) => url)
   const picture = <img src={image} alt={imageAlt || title} style={imagePosition ? { objectPosition: imagePosition } : undefined} loading="lazy" decoding="async" />
 
   return (
-    <article className="card" style={{ viewTransitionName: `card-${slug}` }}>
+    <Appear as="article" className="card" skip={skipAppear} style={{ viewTransitionName: `card-${slug}` }}>
       <div className="card-image">
         {still ? <picture><source media="(prefers-reduced-motion: reduce)" srcSet={still} />{picture}</picture> : picture}
       </div>
@@ -23,6 +24,6 @@ export default function ProjectCard({ project }){
           ))}
         </div>
       </div>
-    </article>
+    </Appear>
   )
 }

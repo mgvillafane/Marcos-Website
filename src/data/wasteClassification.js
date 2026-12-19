@@ -1,6 +1,8 @@
 import DetectionsImg from '../public/models/waste/detections.jpg'
 import CanComparisonImg from '../public/models/waste/can-comparison.jpg'
 import DomainShiftImg from '../public/models/waste/domain-shift.jpg'
+import LiveImg from '../public/models/cards/waste-live.webp'
+import LiveStill from '../public/models/cards/waste-live-still.webp'
 import AppImg from '../public/models/waste/sort-app.jpg'
 
 const wasteClassification = {
@@ -42,6 +44,14 @@ const wasteClassification = {
       image: DetectionsImg,
       alt: 'A crushed can labeled metal at 96%, a cup lid labeled plastic at 99%, and a crumpled sheet labeled paper at 74%',
       caption: 'Predictions from the post-trained pipeline on photos it never saw in training. These are selected successes, cropped for detail; overall results are below. Photos: OpenLitterMap & Contributors (ODbL), via TACO.',
+    },
+    {
+      title: 'Live on a phone',
+      image: LiveImg,
+      still: LiveStill,
+      alt: 'Phone recording of the live demo: a wrapper on the pavement is labeled plastic, then a plastic cup and other litter in a gutter',
+      narrow: true,
+      caption: 'The post-trained pipeline running in the phone’s browser at a 24% confidence threshold. Two short moments from one recording; with a threshold this low, some detections in the full recording are wrong.',
     },
     {
       title: 'A second look at each object',

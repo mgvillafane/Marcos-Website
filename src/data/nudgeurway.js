@@ -1,12 +1,15 @@
-import RatImg from '../public/models/cards/nudgeurway.webp'
+import CardImg from '../public/models/cards/nudgeurway.webp'
+import ConceptImg from '../public/models/cards/nudgeurway-concept.webp'
 import HelmetImg from '../public/models/nudgeURway-helmet.jpg'
 
 const nudgeurway = {
   title: 'NudgeURway',
   desc: 'Built at Cal Hacks 13.0: a connected cycling helmet with hands-free navigation, directional haptics, and turn and brake lights.',
   tech: 'React Native, TypeScript, ESP32-S3, C++, Bluetooth LE, Convex',
-  image: RatImg,
-  imageAlt: 'A black-and-white rat riding on a cycling helmet, the NudgeURway mascot',
+  image: CardImg,
+  imageAlt: 'Concept design of the helmet, with amber turn signals on the side and a red brake light at the back',
+  heroImage: ConceptImg,
+  heroImageAlt: 'Concept design of the helmet showing the vibration motors, motion sensor, ESP32-S3 controller, turn signals and brake light',
   prototypeImage: HelmetImg,
   prototypeImageAlt: 'The NudgeURway helmet prototype with LED strips, wiring, and mounted electronics',
   categories: ['Automation', 'Electronics', 'Signal Processing'],

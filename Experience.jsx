@@ -1,8 +1,15 @@
 import React, { useEffect, useRef } from 'react'
+import Appear from './Appear.jsx'
+import Berkeley from './src/public/logos/berkeley.webp'
+import Tenaris from './src/public/logos/tenaris.webp'
+import Fzi from './src/public/logos/fzi.webp'
+import DataEvo from './src/public/logos/dataevo.webp'
+import P4d from './src/public/logos/p4d.webp'
 
 const experiences = [
   {
     company: 'University of California, Berkeley',
+    logo: Berkeley,
     role: 'Graduate Student Researcher',
     dates: 'Aug 2026 – Present',
     location: 'Berkeley, California, USA',
@@ -13,6 +20,7 @@ const experiences = [
   },
   {
     company: 'Techint Group – Tenaris',
+    logo: Tenaris,
     role: 'Industrial Process Innovation Researcher',
     dates: 'Jul 2025 – Aug 2026',
     location: 'Buenos Aires, Argentina',
@@ -23,6 +31,7 @@ const experiences = [
   },
   {
     company: 'Forschungszentrum Informatik (FZI)',
+    logo: Fzi,
     role: 'Research Assistant & Thesis Researcher',
     dates: 'Apr 2024 – Aug 2024',
     location: 'Karlsruhe, Germany',
@@ -34,6 +43,7 @@ const experiences = [
   },
   {
     company: 'DataEvo',
+    logo: DataEvo,
     role: 'Python and Shiny Developer',
     dates: 'May 2019 – Oct 2019',
     location: 'Buenos Aires, Argentina',
@@ -43,6 +53,7 @@ const experiences = [
   },
   {
     company: 'Programming for Design (P4D)',
+    logo: P4d,
     role: 'Programming Intern',
     dates: 'Jan 2019 – Apr 2019',
     location: 'Buenos Aires, Argentina',
@@ -78,13 +89,16 @@ export default function Experience(){
       <ol>
         {experiences.map(job => (
           <li key={job.company} className="step">
-            <p className="when">{job.dates}</p>
             <div>
+              <p className="when">{job.dates}</p>
+              <span className="logo"><img src={job.logo} alt="" /></span>
+            </div>
+            <Appear>
               <h3>{job.role}</h3>
               <p className="org">{job.company}</p>
               <p className="org">{job.location}</p>
               <ul>{job.tasks.map(task => <li key={task}>{task}</li>)}</ul>
-            </div>
+            </Appear>
           </li>
         ))}
       </ol>

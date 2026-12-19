@@ -418,7 +418,10 @@ export default function ProjectDetail() {
                   {simulation.video ? (
                     <video src={simulation.video} aria-label={simulation.alt} controls muted loop playsInline preload="metadata" />
                   ) : (
-                    <img src={simulation.image} alt={simulation.alt} loading="lazy" decoding="async" />
+                    <picture>
+                      {simulation.still && <source media="(prefers-reduced-motion: reduce)" srcSet={simulation.still} />}
+                      <img src={simulation.image} alt={simulation.alt} loading="lazy" decoding="async" />
+                    </picture>
                   )}
                   <figcaption><strong>{simulation.title}</strong> {simulation.caption}</figcaption>
                 </figure>

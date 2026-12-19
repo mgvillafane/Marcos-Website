@@ -6,9 +6,10 @@ import manifest from './manifest.json'
 import modelUrl from './robot.bin?url'
 import { Arm, LINKS, BASE_QUAT, TOOL, FRONT, clampTarget } from './kinematics.js'
 
-// A UR arm with a Hand-E gripper that follows the cursor inside `stage`.
+// A UR arm with a Hand-E gripper that follows the cursor inside `stage`, while `area` is on screen.
+// It makes way for the text (elements marked data-read) and steps back once the visitor scrolls.
 // Returns a function that stops it and frees the GPU memory.
-export default function createArm(stage, { hero, copy, probe }) {
+export default function createArm(stage, { area, probe }) {
   const stop = new AbortController(),
     on = (n, f, o) => addEventListener(n, f, { ...o, signal: stop.signal })
   let dead = false,
@@ -240,7 +241,10 @@ export default function createArm(stage, { hero, copy, probe }) {
     W = 1,
     H = 1,
     phone = false,
-    baseX = 0.76
+    baseX = 0.76,
+    back = 0
+  const texts = [...area.querySelectorAll('[data-read]')]
+  let text = texts[0].getBoundingClientRect()
   function resize() {
     W = innerWidth
     H = probe.offsetHeight || innerHeight
@@ -252,11 +256,28 @@ export default function createArm(stage, { hero, copy, probe }) {
     cam.position.set(-0.25, phone ? -3.9 : -2.8, 0.82)
     cam.lookAt(0, 0, 0.5)
     baseX = phone ? 0.74 : Math.min(0.8, 0.74 + Math.max(0, (W - 1280) / 8000))
-    cam.setViewOffset(W, H, -(baseX - 0.5) * W, -(phone ? 0.235 : 0.04) * H, W, H)
-    cam.updateProjectionMatrix()
+    place()
     if (reduce && robot) draw()
   }
+  // After the first screen the arm moves aside and dims, so the text in front stays easy to read.
+  function place() {
+    back = Math.min(1, Math.max(0, scrollY / (H * 0.8)))
+    text = texts.map((t) => t.getBoundingClientRect()).sort((a, b) => Math.abs(a.top + a.bottom - H) - Math.abs(b.top + b.bottom - H))[0]
+    const x = baseX + (phone ? 0 : 0.09 * back)
+    cam.setViewOffset(W, H, -(x - 0.5) * W, -(phone ? 0.235 : 0.04) * H, W, H)
+    cam.updateProjectionMatrix()
+    canvas.style.opacity = 1 - back * (phone ? 0.84 : 0.4)
+  }
   on('resize', resize)
+  on(
+    'scroll',
+    () => {
+      if (!visible) return
+      place()
+      if (reduce && robot) draw()
+    },
+    { passive: true },
+  )
   const ray = new THREE.Raycaster(),
     plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -FRONT),
     hit = new THREE.Vector3(),
@@ -296,14 +317,14 @@ export default function createArm(stage, { hero, copy, probe }) {
       { passive: true },
     )
   on('click', (e) => {
-    if (hero.contains(e.target) && !e.target.closest('a,button')) shut = shut ? 0 : 1
+    if (area.contains(e.target) && !e.target.closest('a,button')) shut = shut ? 0 : 1
   })
 
   let visible = true
   const seenIO = new IntersectionObserver((e) => {
     visible = e[0].isIntersecting
   })
-  seenIO.observe(hero)
+  seenIO.observe(area)
   const themeMO = new MutationObserver(() => {
     if (robot) paint()
   })
@@ -311,11 +332,14 @@ export default function createArm(stage, { hero, copy, probe }) {
   function goal(now) {
     if (px !== null && now - last < 3500) {
       const top = canvas.getBoundingClientRect().top,
-        lim = phone ? W * 0.16 : over ? copy.getBoundingClientRect().right + 36 : W * 0.36
+        lim = phone ? W * 0.16 : over ? text.right + 36 : W * 0.36
       return { t: toWorld(Math.max(lim, px), Math.max(phone ? H * 0.36 : 0, py - top)), g: over ? 0.3 : 1 }
     }
     const s = (now / 1000) * 0.75
-    return { t: [-0.5 + 0.17 * Math.sin(s), FRONT, 0.6 + 0.15 * Math.sin(2 * s)], g: 0.55 }
+    // idle: draw a slow figure eight, clear of the text
+    const edge = phone ? null : toWorld(text.right + 40, H / 2),
+      r = 0.17 - 0.09 * back
+    return { t: [Math.max(-0.5, edge ? edge[0] + r : -1) + r * Math.sin(s), FRONT, 0.6 + 0.15 * Math.sin(2 * s)], g: 0.55 }
   }
   function tick(now, dt) {
     const g = goal(now)

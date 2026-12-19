@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Analytics } from "@vercel/analytics/react"
 import Header from './Header.jsx'
 import Hero from './Hero.jsx'
+import Appear from './Appear.jsx'
 import RisingTitle from './RisingTitle.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import Experience from './Experience.jsx'
@@ -20,8 +21,11 @@ const awards = [
   ['Distinguished Student', 'Cambridge IGCSE', 'Recognition for distinguished academic performance during the IGCSE examinations.'],
 ]
 
+const Uni = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+
 function HomePage(){
   const [category, setCategory] = React.useState('All')
+  const filtered = React.useRef(false) // after a filter click, cards show at once instead of on scroll
   const shown = category === 'All' ? projects : projects.filter(project => project.categories.includes(category))
 
   React.useEffect(() => {
@@ -34,28 +38,34 @@ function HomePage(){
     <>
       <Header home />
       <main>
-        <Hero />
-
-        <section id="about" className="wrap">
-          <img src={ProfilePic} width="486" height="701" alt="Marcos Gómez Villafañe" />
-          <div>
-            <RisingTitle>Robotics, AI and electronics</RisingTitle>
-            <p>I'm an Electrical Engineer and Computer Scientist specializing in robotics, embedded software, and machine learning.</p>
-            <p>My work spans multi-agent reinforcement learning, autonomous vehicles, industrial robotics, signal processing, and connected embedded systems.</p>
-          </div>
-        </section>
+        <Hero>
+          <section id="about" className="wrap">
+            <Appear as="img" src={ProfilePic} width="486" height="701" alt="Marcos Gómez Villafañe" />
+            <div data-read="">
+              <RisingTitle>About me</RisingTitle>
+              <Appear as="p">I'm an Electrical Engineer and Computer Scientist working on <em>robotics</em>, <em>embedded software</em> and <em>machine learning</em>.</Appear>
+              <Appear as="p">
+                I'm doing my MEng in EECS at <Uni href="https://eecs.berkeley.edu/">UC Berkeley</Uni>, after
+                an Electronics Engineering degree at the <Uni href="https://www.uba.ar/">University of Buenos Aires</Uni>,
+                a DAAD scholarship year at the <Uni href="https://www.kit.edu/english/">Karlsruhe Institute of Technology</Uni> and
+                an exchange semester at <Uni href="https://www.tu.berlin/en/">TU Berlin</Uni>.
+              </Appear>
+              <Appear as="p">My work spans multi-agent reinforcement learning, autonomous vehicles, industrial robotics, signal processing and connected embedded systems.</Appear>
+            </div>
+          </section>
+        </Hero>
 
         <section id="projects" className="wrap">
           <div className="projects-top">
             <RisingTitle>Projects</RisingTitle>
             <div className="tabs" role="group" aria-label="Filter projects">
               {categories.map(name => (
-                <button key={name} type="button" aria-pressed={category === name} onClick={() => transition(() => setCategory(name))}>{name}</button>
+                <button key={name} type="button" aria-pressed={category === name} onClick={() => { filtered.current = true; transition(() => setCategory(name)) }}>{name}</button>
               ))}
             </div>
           </div>
           <div className={`grid${category === 'All' ? ' all' : ''}`}>
-            {shown.map(project => <ProjectCard key={project.slug} project={project} />)}
+            {shown.map(project => <ProjectCard key={project.slug} project={project} skipAppear={filtered.current} />)}
           </div>
         </section>
 
@@ -78,7 +88,7 @@ function HomePage(){
           </a>
           <div className="awards">
             {awards.map(([name, org, text]) => (
-              <div key={name}><h3>{name}</h3><p className="org">{org}</p><p>{text}</p></div>
+              <Appear key={name}><h3>{name}</h3><p className="org">{org}</p><p>{text}</p></Appear>
             ))}
           </div>
         </section>
