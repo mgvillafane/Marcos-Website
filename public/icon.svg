@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14181d"/><g fill="none" stroke="#eef0f2" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 46L6.5 18L13.5 32L20.5 18L20.5 46"/><path d="M39.5 25V24a6 6 0 0 0-12 0v16a6 6 0 0 0 12 0v-7h-5" stroke="#5ab0e6"/><path d="M45 18L51.2 46L57.5 18"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>svg{color:#15181b;--joint:#1479b8}@media(prefers-color-scheme:dark){svg{color:#eef0f2;--joint:#5ab0e6}}</style>
+  <mask id="gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="24" cy="13" r="10.5"/><circle cx="46" cy="33" r="10.5"/></mask>
+  <path d="M46 56V33L24 13L8 39" mask="url(#gaps)" fill="none" stroke="currentColor" stroke-width="8"/>
+  <path d="M31 53H61V60H31Z" fill="currentColor"/>
+  <circle cx="24" cy="13" r="7.5" fill="currentColor"/>
+  <circle cx="46" cy="33" r="7.5" style="fill:var(--joint)"/>
+</svg>

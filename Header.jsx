@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import Mark from './Mark.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
 const links = [
@@ -17,7 +18,7 @@ export default function Header({ home = false }){
 
   return (
     <header className="site-header">
-      {to('hero', { className: 'brand', 'aria-label': 'Marcos Gomez Villafañe' }, <><img src="/icon.svg" width="34" height="34" alt="" /><span>Marcos Gomez Villafañe</span></>)}
+      {to('hero', { className: 'brand', 'aria-label': 'Marcos Gomez Villafañe' }, <><Mark /><span>Marcos Gomez Villafañe</span></>)}
       <nav aria-label="Main navigation">
         {links.map(link => to(link.id, { className: link.wide ? 'wide' : undefined }, link.label))}
         <ThemeToggle />

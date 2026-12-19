@@ -284,6 +284,13 @@ h1 {
   align-items: center;
   gap: 10px;
 }
+.mark {
+  width: 30px;
+  height: 30px;
+}
+.mark-joint {
+  fill: var(--accent);
+}
 .light {
   display: inline-block;
   width: 8px;
