@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react'
-import Signature, { SIGNED_AT } from './Signature.jsx'
+import React, { useEffect, useRef, useState } from 'react'
+import TypedName from './TypedName.jsx'
 
 // The intro. The robot stays behind it and behind `children` (the About section), then scrolls away.
 export default function Hero({ children }){
   const intro = useRef(null), stage = useRef(null), probe = useRef(null)
+  const [typed, setTyped] = useState(false)
 
   // The text shows at once; the robot loads after it.
   useEffect(() => {
@@ -20,8 +21,8 @@ export default function Hero({ children }){
       <div className="backdrop" aria-hidden="true"><div className="stage" ref={stage} /></div>
       <section id="hero">
         <div className="hero-copy" data-read="">
-          <h1><span className="sr-only">Marcos Gómez Villafañe</span><Signature /></h1>
-          <div className="hero-buttons" style={{ '--after': `${SIGNED_AT}s` }}>
+          <TypedName onDone={() => setTyped(true)} />
+          <div className={`hero-buttons${typed ? ' show' : ''}`}>
             <a className="btn primary" href="#projects">Projects</a>
             <a className="btn" href="#contact">Contact</a>
           </div>

@@ -1,14 +1,11 @@
 import React from 'react'
 import Appear from './Appear.jsx'
-import Berkeley from './src/public/logos/berkeley.webp'
-import Uba from './src/public/logos/uba.webp'
-import Kit from './src/public/logos/kit.svg'
-import TuBerlin from './src/public/logos/tu-berlin.webp'
+import Logo from './Logo.jsx'
 
 const education = [
   {
     school: 'University of California, Berkeley',
-    logo: Berkeley,
+    logo: 'berkeley',
     degree: 'Master of Engineering in Electrical Engineering and Computer Science',
     dates: 'Aug 2026 – May 2027',
     facts: [
@@ -19,7 +16,7 @@ const education = [
   },
   {
     school: 'University of Buenos Aires',
-    logo: Uba,
+    logo: 'uba',
     degree: 'Bachelor degree in Electronics Engineering (6-year engineering degree)',
     dates: 'Mar 2019 – Apr 2025',
     facts: [
@@ -30,13 +27,13 @@ const education = [
   },
   {
     school: 'Karlsruhe Institute of Technology',
-    logo: Kit,
+    logo: 'kit',
     degree: 'Full DAAD scholarship for study and research in reinforcement learning and robotics',
     dates: 'Oct 2023 – Oct 2024',
   },
   {
     school: 'Technical University of Berlin',
-    logo: TuBerlin,
+    logo: 'tuBerlin',
     degree: 'Exchange semester',
     dates: 'Oct 2022 – Mar 2023',
   },
@@ -47,8 +44,7 @@ export default function Education(){
     <div className="education">
       {education.map(({ school, logo, degree, dates, facts }) => (
         <Appear as="article" key={school} className={facts ? 'main-degree' : undefined}>
-          <span className="logo"><img src={logo} alt="" /></span>
-          <p className="when">{dates}</p>
+          <div className="education-top"><p className="when">{dates}</p><Logo name={logo} /></div>
           <h3>{school}</h3>
           <p className="org">{degree}</p>
           {facts && <dl>{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}

@@ -1,15 +1,11 @@
 import React, { useEffect, useRef } from 'react'
 import Appear from './Appear.jsx'
-import Berkeley from './src/public/logos/berkeley.webp'
-import Tenaris from './src/public/logos/tenaris.webp'
-import Fzi from './src/public/logos/fzi.webp'
-import DataEvo from './src/public/logos/dataevo.webp'
-import P4d from './src/public/logos/p4d.webp'
+import Logo from './Logo.jsx'
 
 const experiences = [
   {
     company: 'University of California, Berkeley',
-    logo: Berkeley,
+    logo: 'berkeley',
     role: 'Graduate Student Researcher',
     dates: 'Aug 2026 – Present',
     location: 'Berkeley, California, USA',
@@ -20,7 +16,7 @@ const experiences = [
   },
   {
     company: 'Techint Group – Tenaris',
-    logo: Tenaris,
+    logo: 'tenaris',
     role: 'Industrial Process Innovation Researcher',
     dates: 'Jul 2025 – Aug 2026',
     location: 'Buenos Aires, Argentina',
@@ -31,7 +27,7 @@ const experiences = [
   },
   {
     company: 'Forschungszentrum Informatik (FZI)',
-    logo: Fzi,
+    logo: 'fzi',
     role: 'Research Assistant & Thesis Researcher',
     dates: 'Apr 2024 – Aug 2024',
     location: 'Karlsruhe, Germany',
@@ -43,7 +39,7 @@ const experiences = [
   },
   {
     company: 'DataEvo',
-    logo: DataEvo,
+    logo: 'dataEvo',
     role: 'Python and Shiny Developer',
     dates: 'May 2019 – Oct 2019',
     location: 'Buenos Aires, Argentina',
@@ -53,7 +49,7 @@ const experiences = [
   },
   {
     company: 'Programming for Design (P4D)',
-    logo: P4d,
+    logo: 'p4d',
     role: 'Programming Intern',
     dates: 'Jan 2019 – Apr 2019',
     location: 'Buenos Aires, Argentina',
@@ -89,10 +85,8 @@ export default function Experience(){
       <ol>
         {experiences.map(job => (
           <li key={job.company} className="step">
-            <div>
-              <p className="when">{job.dates}</p>
-              <span className="logo"><img src={job.logo} alt="" /></span>
-            </div>
+            <p className="when">{job.dates}</p>
+            <Logo name={job.logo} />
             <Appear>
               <h3>{job.role}</h3>
               <p className="org">{job.company}</p>

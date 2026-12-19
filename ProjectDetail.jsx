@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Header from './Header.jsx'
+import Status from './Status.jsx'
 import Title from './Title.jsx'
 import SmartlockImg from './src/public/models/cards/smartlock.webp'
 import RFAmpImg from './src/public/models/cards/amplifier.webp'
@@ -297,7 +298,7 @@ export default function ProjectDetail() {
   // Opening a project starts at its top, not at the homepage's scroll position.
   React.useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = `${project.title} - Marcos Gómez Villafañe`
+    document.title = `${project.title} - Marcos Gomez Villafañe`
   }, [projectId])
 
   return (
@@ -308,7 +309,7 @@ export default function ProjectDetail() {
       <div className="project-hero">
         <img src={project.heroImage || project.image} alt={project.heroImageAlt || project.imageAlt || project.title} className="hero-image" />
         <div className="hero-overlay">
-          {project.status && <span className="status">{project.status}</span>}
+          {project.status && <Status>{project.status}</Status>}
           <h1><Title>{project.title}</Title></h1>
           <p className="hero-desc">{project.desc}</p>
           <p className="hero-tech"><strong>Technologies:</strong> {project.tech}</p>

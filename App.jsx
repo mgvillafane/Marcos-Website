@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react"
 import Header from './Header.jsx'
 import Hero from './Hero.jsx'
 import Appear from './Appear.jsx'
+import Logo from './Logo.jsx'
 import RisingTitle from './RisingTitle.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import Experience from './Experience.jsx'
@@ -15,13 +16,17 @@ import ProfilePic from './src/public/models/cards/marcos.webp'
 const ProjectDetail = React.lazy(() => import('./ProjectDetail.jsx'))
 
 const scholar = 'https://scholar.google.com/citations?user=55F5PJYAAAAJ&hl=en'
+const schools = [
+  ['berkeley', 'University of California, Berkeley', 'MEng EECS'],
+  ['uba', 'University of Buenos Aires', 'Electronics Engineering'],
+  ['kit', 'Karlsruhe Institute of Technology', 'DAAD Scholarship'],
+  ['tuBerlin', 'Technical University of Berlin', 'Exchange Semester'],
+]
 const awards = [
   ['Outstanding Student Award', 'University of Buenos Aires', 'Recognition for international awards during the Electronics Engineering program.'],
   ['DAAD Scholarship', 'German Academic Exchange Service', 'Full scholarship for study and research at Karlsruhe Institute of Technology.'],
   ['Distinguished Student', 'Cambridge IGCSE', 'Recognition for distinguished academic performance during the IGCSE examinations.'],
 ]
-
-const Uni = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 
 function HomePage(){
   const [category, setCategory] = React.useState('All')
@@ -29,7 +34,7 @@ function HomePage(){
   const shown = category === 'All' ? projects : projects.filter(project => project.categories.includes(category))
 
   React.useEffect(() => {
-    document.title = 'Marcos Gómez Villafañe - Electrical Engineer and Computer Scientist'
+    document.title = 'Marcos Gomez Villafañe - Electrical Engineer and Computer Scientist'
     const id = window.location.hash.slice(1)
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
@@ -40,18 +45,17 @@ function HomePage(){
       <main>
         <Hero>
           <section id="about" className="wrap">
-            <Appear as="img" src={ProfilePic} width="486" height="701" alt="Marcos Gómez Villafañe" />
+            <Appear as="img" src={ProfilePic} width="486" height="701" alt="Marcos Gomez Villafañe" />
             <div data-read="">
               <RisingTitle>About me</RisingTitle>
               <Appear as="p">I'm an Electrical Engineer and Computer Scientist working on <em>robotics</em>, <em>embedded software</em> and <em>machine learning</em>.</Appear>
-              <Appear as="p">
-                I'm doing my MEng in EECS at <Uni href="https://eecs.berkeley.edu/">UC Berkeley</Uni>, after
-                an Electronics Engineering degree at the <Uni href="https://www.uba.ar/">University of Buenos Aires</Uni>,
-                a DAAD scholarship year at the <Uni href="https://www.kit.edu/english/">Karlsruhe Institute of Technology</Uni> and
-                an exchange semester at <Uni href="https://www.tu.berlin/en/">TU Berlin</Uni>.
-              </Appear>
               <Appear as="p">My work spans multi-agent reinforcement learning, autonomous vehicles, industrial robotics, signal processing and connected embedded systems.</Appear>
             </div>
+            <ul className="schools" aria-label="Universities">
+              {schools.map(([logo, name, degree]) => (
+                <Appear as="li" key={logo}><Logo name={logo} label={name} /><span>{degree}</span></Appear>
+              ))}
+            </ul>
           </section>
         </Hero>
 
@@ -104,7 +108,7 @@ function HomePage(){
           </div>
         </section>
       </main>
-      <footer className="wrap">© {new Date().getFullYear()} Marcos Gómez Villafañe. <a href="/robot-licenses.txt">Robot model licenses</a></footer>
+      <footer className="wrap">© {new Date().getFullYear()} Marcos Gomez Villafañe. <a href="/robot-licenses.txt">Robot model licenses</a></footer>
     </>
   )
 }

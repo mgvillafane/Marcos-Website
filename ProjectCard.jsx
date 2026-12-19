@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import Status from './Status.jsx'
 import Title from './Title.jsx'
 import Appear from './Appear.jsx'
 
@@ -18,7 +19,7 @@ export default function ProjectCard({ project, skipAppear }){
         <p className="card-desc">{desc}</p>
         <p className="card-tech">{tech}</p>
         <div className="card-foot">
-          {status && <span className="status">{status}</span>}
+          {status && <Status>{status}</Status>}
           {links.map(([label, url]) => (
             <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${title}`}>{label}</a>
           ))}

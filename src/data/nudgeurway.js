@@ -17,7 +17,7 @@ const nudgeurway = {
   devpost: 'https://devpost.com/software/waymind',
   youtube: 'https://www.youtube.com/shorts/xx7yp2TTfwE',
   team: [
-    { name: 'Marcos Gómez Villafañe', url: 'https://github.com/mgvillafane' },
+    { name: 'Marcos Gomez Villafañe', url: 'https://github.com/mgvillafane' },
     { name: 'Pablo Davila', url: 'https://github.com/Pablo-Davila' },
     { name: 'Tyler Chen', url: 'https://github.com/Tylerch18' },
     { name: 'Marta David Nunes', url: 'https://devpost.com/marta_nunes' },
