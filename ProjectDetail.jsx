@@ -1,14 +1,16 @@
 import React, { Suspense } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import SmartlockImg from './src/public/models/Smartlock.png'
-import RFAmpImg from './src/public/models/RF amplifier.jpg'
-import LoopTestGif from './src/public/models/loop_final_test.gif'
-import PenduloImg from './src/public/models/pendulo.jpeg'
-import MultistageImg from './src/public/models/C2.png'
-import AntennaAIImg from './src/public/models/Timing_Advance_Bie.png'
-import PaperSearchImg from './src/public/models/PaperSearch.png'
+import Header from './Header.jsx'
+import Title from './Title.jsx'
+import SmartlockImg from './src/public/models/cards/smartlock.webp'
+import RFAmpImg from './src/public/models/cards/amplifier.webp'
+import LoopTestGif from './src/public/models/cards/planner.webp'
+import PenduloImg from './src/public/models/cards/pendulum.webp'
+import MultistageImg from './src/public/models/cards/regulator.webp'
+import AntennaAIImg from './src/public/models/cards/basestation.webp'
+import PaperSearchImg from './src/public/models/cards/papersearch.svg'
 import TUBerlinImg from './src/public/models/TUBerlin.png'
-import AstarFinished from './src/public/models/Astar_finished.jpeg'
+import AstarFinished from './src/public/models/cards/astar.webp'
 import multistageDownloadUrl from './src/public/models/tp-c2.stl?url'
 import nudgeurway from './src/data/nudgeurway.js'
 import wasteClassification from './src/data/wasteClassification.js'
@@ -292,16 +294,23 @@ export default function ProjectDetail() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [projectId])
 
+  // Opening a project starts at its top, not at the homepage's scroll position.
+  React.useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    document.title = `${project.title} - Marcos Gómez Villafañe`
+  }, [projectId])
+
   return (
     <div className="project-detail">
-      <div className="project-back"><Link className="btn" to="/#projects">&#8592; All projects</Link></div>
+      <Header />
+      <div className="project-back"><Link to="/#projects">&#8592; All projects</Link></div>
       {/* Hero Section with Image */}
       <div className="project-hero">
         <img src={project.heroImage || project.image} alt={project.heroImageAlt || project.imageAlt || project.title} className="hero-image" />
         <div className="hero-overlay">
-          {project.status && <span className="project-status">{project.status}</span>}
-          <h1>{project.title}</h1>
-          <p className="hero-subtitle">{project.desc}</p>
+          {project.status && <span className="status">{project.status}</span>}
+          <h1><Title>{project.title}</Title></h1>
+          <p className="hero-desc">{project.desc}</p>
           <p className="hero-tech"><strong>Technologies:</strong> {project.tech}</p>
           {project.coauthors && <p className="hero-coauthors"><strong>Coauthors:</strong> {project.coauthors}</p>}
           {project.team && (

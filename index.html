@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Marcos Gómez Villafañe, Electrical Engineer and Computer Scientist specializing in robotics, embedded software, and machine learning." />
     <title>Marcos Gómez Villafañe - Electrical Engineer and Computer Scientist</title>
+    <script>
+      // Pick light or dark before the first paint: the visitor's choice, else the system setting.
+      (() => { let t; try { t = localStorage.getItem('theme') } catch {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" type="image/png" href="./src/public/models/MGV_logo.png" />
   </head>

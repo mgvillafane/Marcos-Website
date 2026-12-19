@@ -1,4 +1,4 @@
-import RatImg from '../public/models/nudgeURway-rat.jpg'
+import RatImg from '../public/models/cards/nudgeurway.webp'
 import HelmetImg from '../public/models/nudgeURway-helmet.jpg'
 
 const nudgeurway = {
@@ -7,7 +7,6 @@ const nudgeurway = {
   tech: 'React Native, TypeScript, ESP32-S3, C++, Bluetooth LE, Convex',
   image: RatImg,
   imageAlt: 'A black-and-white rat riding on a cycling helmet, the NudgeURway mascot',
-  imageFit: 'contain',
   prototypeImage: HelmetImg,
   prototypeImageAlt: 'The NudgeURway helmet prototype with LED strips, wiring, and mounted electronics',
   categories: ['Automation', 'Electronics', 'Signal Processing'],

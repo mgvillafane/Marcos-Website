@@ -1,44 +1,27 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import Title from './Title.jsx'
 
-const projectSlugs = {
-  NudgeURway: 'nudgeurway',
-  'Smartlock - An IoT Wi-Fi Doorlock': 'smartlock-intelligent-lock',
-  'ASTAR - Orientation Estimation of Nanosatellites': 'astar-orientation-estimation',
-  'Multistage Voltage Regulator': 'multistage-voltage-regulator',
-  'High Frequency Amplifier': 'high-frequency-amplifier',
-  'Robust Motion Planner for Autonomous Robots': 'robust-motion-planner',
-  'Pendulum Control System': 'pendulum-control-system',
-  'Vector-based Paper Search Agent': 'vector-based-paper-search',
-  'Cellular Base-Station Location Estimation': 'antenna-position-estimator',
-  'IoT Roadside Reboot System': 'IoT-Traffic-Sensor-Reboot',
-}
+export default function ProjectCard({ project }){
+  const { slug, title, status, desc, tech, image, still, imageAlt, imagePosition, demo, website, paper, github } = project
+  const links = [['Live demo', demo], ['Website', website], ['Paper', paper], ['GitHub', github]].filter(([, url]) => url)
+  const picture = <img src={image} alt={imageAlt || title} style={imagePosition ? { objectPosition: imagePosition } : undefined} loading="lazy" decoding="async" />
 
-export default function ProjectCard({slug, title, status, desc, tech, image, imageAlt, imageFit, categories, website, paper}){
-  const projectSlug = slug || projectSlugs[title] || title.toLowerCase().replace(/\s+/g, '-')
-  
   return (
-    <article className="project-card">
-      <div className="project-image-wrapper">
-        <img src={image} alt={imageAlt || title} className={`project-image${imageFit === 'contain' ? ' project-image-contain' : ''}`} loading="lazy" decoding="async" />
+    <article className="card" style={{ viewTransitionName: `card-${slug}` }}>
+      <div className="card-image">
+        {still ? <picture><source media="(prefers-reduced-motion: reduce)" srcSet={still} />{picture}</picture> : picture}
       </div>
-      <div className="project-content">
-        {status && <span className="project-status">{status}</span>}
-        <h3>{title}</h3>
-        <p className="desc">
-          {desc}
-          {website && <> <a href={website} target="_blank" rel="noopener noreferrer" className="desc-link">Visit the project website</a>.</>}
-          {paper && <> <a href={paper} target="_blank" rel="noopener noreferrer" className="desc-link">Read the paper (PDF)</a>.</>}
-        </p>
-        <p className="tech"><strong>Technologies:</strong> {tech}</p>
-        {categories && categories.length > 0 && (
-          <div className="project-categories">
-            {categories.map((category) => (
-              <span key={category} className="category-badge">{category}</span>
-            ))}
-          </div>
-        )}
-        <Link to={`/project/${projectSlug}`} className="btn">View project</Link>
+      <div className="card-text">
+        <h3><Link to={`/project/${slug}`}><Title>{title}</Title></Link></h3>
+        <p className="card-desc">{desc}</p>
+        <p className="card-tech">{tech}</p>
+        <div className="card-foot">
+          {status && <span className="status">{status}</span>}
+          {links.map(([label, url]) => (
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${title}`}>{label}</a>
+          ))}
+        </div>
       </div>
     </article>
   )
