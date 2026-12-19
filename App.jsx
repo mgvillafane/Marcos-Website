@@ -21,7 +21,7 @@ const schools = [
   ['berkeley', 'University of California, Berkeley', 'MEng EECS'],
   ['uba', 'University of Buenos Aires', 'Electronics Engineering'],
   ['kit', 'Karlsruhe Institute of Technology', 'DAAD Scholarship'],
-  ['tuBerlin', 'Technical University of Berlin', 'Exchange Semester'],
+  ['tuBerlin', 'Technical University of Berlin', 'Exchange Student'],
 ]
 const awards = [
   ['Outstanding Student Award', 'University of Buenos Aires', 'Recognition for international awards during the Electronics Engineering program.'],
