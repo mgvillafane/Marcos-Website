@@ -643,15 +643,77 @@ dd {
   max-width: 48ch;
   font-size: 1.125rem;
 }
+.drive {
+  --beam: #ffe9bd;
+  position: relative;
+  overflow: hidden;
+}
+:root[data-theme='light'] .drive {
+  --beam: #f2b632;
+}
+.drive > section {
+  position: relative;
+}
+.scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.road .edge {
+  stroke: var(--line);
+  stroke-width: 64;
+}
+.road .asphalt {
+  stroke: color-mix(in srgb, var(--bg), var(--ink) 3%);
+  stroke-width: 61;
+}
+.road .dashes {
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 16 18;
+}
+.trail {
+  stroke: var(--accent);
+  stroke-width: 12;
+  opacity: 0.13;
+}
+.car .body {
+  fill: #4ba3dc;
+}
+.car .glass {
+  fill: #10222e;
+}
+.car .lamps {
+  stroke: #fff3d6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.car .brakes {
+  stroke: #8f2320;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.car.braking .brakes {
+  stroke: #ff4a3d;
+  filter: drop-shadow(0 0 5px #ff4a3d);
+}
+/* On phones the road has to pass behind the text, so it fades back. */
+@media (max-width: 819px) {
+  .scenery {
+    opacity: 0.45;
+  }
+}
 .email {
   display: inline-block;
-  margin-top: 34px;
-  font-size: clamp(1.2rem, 3.6vw, 3rem);
+  margin-top: 24px;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
   transition: color 0.2s;
 }
 .email:hover {

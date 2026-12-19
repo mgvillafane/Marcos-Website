@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Analytics } from "@vercel/analytics/react"
 import Header from './Header.jsx'
 import Hero from './Hero.jsx'
+import Road from './Road.jsx'
 import Appear from './Appear.jsx'
 import Logo from './Logo.jsx'
 import RisingTitle from './RisingTitle.jsx'
@@ -83,30 +84,32 @@ function HomePage(){
           <Education />
         </section>
 
-        <section id="awards" className="wrap">
-          <RisingTitle>Publication and awards</RisingTitle>
-          <a className="publication" href={scholar} target="_blank" rel="noopener noreferrer">
-            <span className="publication-title">Disentangling Uncertainty for Safe Social Navigation using Deep Reinforcement Learning</span>
-            <span className="org">IEEE IROS 2025, Hangzhou, China. Co-author, based on research at FZI.</span>
-            <span className="more">Google Scholar</span>
-          </a>
-          <div className="awards">
-            {awards.map(([name, org, text]) => (
-              <Appear key={name}><h3>{name}</h3><p className="org">{org}</p><p>{text}</p></Appear>
-            ))}
-          </div>
-        </section>
+        <Road>
+          <section id="awards" className="wrap">
+            <RisingTitle>Publication and awards</RisingTitle>
+            <a className="publication" href={scholar} target="_blank" rel="noopener noreferrer">
+              <span className="publication-title">Disentangling Uncertainty for Safe Social Navigation using Deep Reinforcement Learning</span>
+              <span className="org">IEEE IROS 2025, Hangzhou, China. Co-author, based on research at FZI.</span>
+              <span className="more">Google Scholar</span>
+            </a>
+            <div className="awards">
+              {awards.map(([name, org, text]) => (
+                <Appear key={name}><h3>{name}</h3><p className="org">{org}</p><p>{text}</p></Appear>
+              ))}
+            </div>
+          </section>
 
-        <section id="contact" className="wrap">
-          <RisingTitle>Let's connect</RisingTitle>
-          <p>I'm always interested in discussing robotics, AI, electronics projects, and new opportunities.</p>
-          <a className="email" href="mailto:mgomezvillafane@gmail.com">mgomezvillafane@gmail.com</a>
-          <div className="social">
-            <a href="https://www.linkedin.com/in/marcos-g%C3%B3mez-villafa%C3%B1e-b8b1261a5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/mgvillafane" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </div>
-        </section>
+          <section id="contact" className="wrap">
+            <RisingTitle>Let's connect</RisingTitle>
+            <p>I'm always interested in discussing robotics, AI, electronics projects, and new opportunities.</p>
+            <a className="email" href="mailto:mgomezvillafane@gmail.com">mgomezvillafane@gmail.com</a>
+            <div className="social">
+              <a href="https://www.linkedin.com/in/marcos-g%C3%B3mez-villafa%C3%B1e-b8b1261a5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/mgvillafane" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            </div>
+          </section>
+        </Road>
       </main>
       <footer className="wrap">© {new Date().getFullYear()} Marcos Gomez Villafañe. <a href="/robot-licenses.txt">Robot model licenses</a></footer>
     </>
